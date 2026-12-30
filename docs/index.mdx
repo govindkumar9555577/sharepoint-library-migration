@@ -1,0 +1,72 @@
+---
+title: How to move a SharePoint document library to another tenant
+description: Move a SharePoint library between Microsoft 365 tenants. Test a manual transfer, then verify custom columns, version history and reader access.
+---
+
+**Govind Kumar · a2zMigrations**
+
+Open the Documents library on your Finance site and the Documents library on your Operations site. Both may contain a folder named Contracts. If you record only the library name and the folder path, you cannot tell which set of contracts belongs at the destination.
+
+A successful SharePoint transfer begins with the site address. It ends when an authorized colleague can open the right version of a file and see the correct business information. Here is how to test a manual transfer and decide when you need a library migration tool.
+
+## What should you record before copying a SharePoint library?
+
+For each library, capture its source site URL, library name and starting folder. Record the same three details for the destination. Confirm who owns both sites and which users are allowed to receive the files. Agree on a point after which changes will be reconciled.
+
+Choose a test folder containing a nested folder, a large file and a document with several versions. Pick a column that matters to the business, such as Contract Status. Record one current value and a distinctive sentence from an earlier file version. Use authorized sample material.
+
+## Method 1. Transfer a small folder manually in SharePoint Online
+
+For a limited handover where only current file contents are needed, try the browser method. Confirm first that downloading to your computer is permitted. If policy blocks a download, stop and ask the tenant administrator for an approved transfer route.
+
+1. Open the source SharePoint site and select the intended document library. Check the site URL. Record the relative folder path and current filenames before selecting the test folder.
+2. Choose **Download**. If the browser produces a ZIP, extract it into a private, approved working folder. Check the nested paths, file sizes and any extraction warnings.
+3. Open a separate browser profile for the destination tenant. Verify the signed-in account and destination site. Open the target library and create an empty test folder.
+4. Select **Upload → Folder** where available. Choose the extracted folder. If only individual file uploads are available, recreate the folder paths first. Uploading the ZIP as one item will not recreate the original hierarchy.
+5. Open the uploaded files from the destination library. Check whether required fields, check-in or approval steps prevent readers from seeing them. Ask an authorized reader to test the destination link.
+
+### Does download and upload keep SharePoint version history?
+
+A new upload ordinarily starts a new item at the destination. It does not transport the old version chain. Open the source file's Version History and compare it with the destination. Use [Microsoft's version history instructions](https://support.microsoft.com/en-us/sharepoint/documents-and-library/restore-a-previous-version-of-an-item-or-file-in-sharepoint) to locate earlier copies. You can inspect an old version without making it current.
+
+The same limitation affects library metadata. A Word file can contain the correct contract text while its destination Status column is empty. A file count alone will miss this problem.
+
+## Method 2. Migrate SharePoint Online libraries between tenants
+
+For several sites, supported current metadata or access to earlier document contents, use the [SharePoint Online migration workflow](https://www.a2zmigrations.com/365-migrator/sharepoint-online-migration/) in a2zMigrations 365 Migrator. Check the destination design and obtain the necessary approvals in both organizations first.
+
+1. Begin with the free rehearsal to review the workflow. For an authorized live run, connect the mapped accounts and choose SharePoint. Enter the source and destination site URLs and select the correct libraries.
+2. Compare the two library roots before scanning. If Finance and Operations both use Documents, make a separate route for each. Avoid overlapping destination paths.
+3. Compare source and target column types. Review incompatible fields with the site owner. Allow creation of missing supported columns only if the owner has approved the change.
+4. If earlier file contents are required, enable version replay on the first copy into a fresh destination folder. Run the test folder before queuing the remaining routes. A live transfer requires a license.
+5. Inspect the current document and one historical copy. Compare the columns and test direct recipient access. Review inherited access, old links and outstanding changes separately.
+
+**Important limitation.** SharePoint assigns new version numbers, authors and timestamps. Replaying accessible versions can preserve earlier file contents without preserving their original audit identity. If exact historic records are required, agree on a retention solution with the responsible team before proceeding.
+
+## A practical check before switching users
+
+Suppose the earlier contract says 30 days and the current contract says 45 days. Open both from the target version history. Check that 45 days is current and the library column still reads Approved. Then test that a reader can open the file without gaining edit rights.
+
+### A test record you can copy
+
+Use one row per document. The example below uses a fictitious contract. Keep your actual results inside the organization.
+
+| Check | Source | What to look for at the destination |
+| --- | --- | --- |
+| Folder | Finance / Documents / Contracts | Same relative path under the mapped Finance library |
+| Current terms | 45 days | Open the file and find the 45-day clause |
+| Previous terms | 30 days | Check an older file version if historical content is in scope |
+| Contract Status | Approved | Verify the actual column value in the library |
+| Reader access | Read only | An authorized reader can open the document without editing it |
+
+If the current text is right but the column is blank, pause the remaining transfers. Check the target column type and mapping. Copying the file again before fixing the mapping can reproduce the same omission.
+
+## Frequently asked questions
+
+### Will my SharePoint links and workflows move too?
+
+Plan separately for existing links, pages, automation, site design and tenant policies. Keep an inventory of links in active use and supply verified destination URLs.
+
+### Can I test the destination before buying a license?
+
+The manual route lets you check the library layout and upload permissions. The desktop rehearsal is free. It does not perform a live tenant transfer. Confirm the actual pilot and licensing scope before committing to a larger project.
