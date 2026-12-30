@@ -1,0 +1,4 @@
+{
+  "name": "SharePoint migration guide",
+  "description": "Move a SharePoint library between Microsoft 365 tenants. Test a manual transfer, then verify custom columns, version history and reader access."
+}
